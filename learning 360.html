@@ -1,11 +1,1204 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>學習 360</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f5f5f5;
+        }
+        
+        .header-main {
+            background-color: #007141;
+            box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.1);
+            padding: 5px 200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo-icons {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .logo-text {
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            color: #FFFFFF;
+            line-height: 1;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+        }
+        
+        .nav-tab {
+            background: none;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: #C1EDDC;
+            transition: background-color 0.2s;
+        }
+        
+        .nav-tab:hover {
+            background-color: rgba(193, 237, 220, 0.1);
+        }
+        
+        .right-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .search-icon {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+        
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 4px;
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .user-name {
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            color: #FFFFFF;
+        }
+        
+        .header-secondary {
+            background-color: #EAF9E8;
+            padding: 0 200px;
+        }
+        
+        .secondary-nav {
+            display: flex;
+            align-items: stretch;
+            border-bottom: 1px solid rgba(145, 158, 171, 0.16);
+        }
+        
+        .secondary-tab {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 20px 40px;
+            text-align: center;
+            cursor: pointer;
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: #637381;
+            transition: color 0.2s;
+            position: relative;
+        }
+        
+        .secondary-tab:hover {
+            color: #212B36;
+        }
+        
+        .secondary-tab.active {
+            color: #212B36;
+        }
+        
+        .secondary-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: #212B36;
+            border-radius: 2px 2px 0 0;
+        }
+        
+        .tab-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .video-icon {
+            width: 24px;
+            height: 24px;
+        }
+        
+        @media (max-width: 1200px) {
+            .header-main, .header-secondary {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            
+            .nav-container {
+                gap: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                display: none;
+            }
+            
+            .logo-text {
+                font-size: 20px;
+            }
+            
+            .secondary-tab {
+                padding: 15px 20px;
+                font-size: 16px;
+            }
+        }
+
+        /* Main Content Styles */
+        .main-container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 32px;
+            background-color: #f5f5f5;
+            min-height: calc(100vh - 200px);
+        }
+
+        /* Course Selection Section */
+        .course-selection {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .page-title {
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 700;
+            font-size: 32px;
+            line-height: 1.5;
+            color: #212B36;
+            margin: 0;
+        }
+
+        .dropdowns {
+            display: flex;
+            gap: 12px;
+        }
+
+        .dropdown-group {
+            position: relative;
+        }
+
+        .custom-select {
+            width: 160px;
+            height: 40px;
+            padding: 9px 40px 9px 14px;
+            border: 2px solid rgba(145, 158, 171, 0.32);
+            border-radius: 6px;
+            background-color: #FFFFFF;
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 400;
+            font-size: 16px;
+            color: #212B36;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M7 10l5 5 5-5z' fill='%23637381'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            background-size: 24px;
+        }
+
+        .custom-select:focus {
+            outline: none;
+            border-color: #007141;
+        }
+
+        .select-label {
+            position: absolute;
+            top: -10px;
+            left: 14px;
+            background-color: #FFFFFF;
+            padding: 0 3px 0 2px;
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 400;
+            font-size: 14px;
+            color: #919EAB;
+        }
+
+        /* Overview Section */
+        .overview-section {
+            display: flex;
+            gap: 19px;
+            margin-bottom: 24px;
+        }
+
+        .stats-row {
+            display: flex;
+            flex: 1;
+            gap: 12px;
+        }
+
+        .stat-card {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 24px;
+            border-radius: 12px;
+            background-color: #FFFFFF;
+            box-shadow: 0px 8px 16px 0px rgba(145, 158, 171, 0.16);
+        }
+
+        .stat-total {
+            background-color: rgba(0, 161, 93, 0.08);
+        }
+
+        .stat-active {
+            background-color: rgba(0, 161, 93, 0.08);
+        }
+
+        .stat-idle {
+            background-color: rgba(255, 197, 84, 0.08);
+        }
+
+        .stat-help {
+            background-color: rgba(255, 72, 66, 0.08);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .stat-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .stat-title {
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            color: #637381;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            line-height: 1.5;
+            color: #212B36;
+            text-align: center;
+        }
+
+        /* Metrics Section */
+        .metrics-section {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .metric-card {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #DFE3E8;
+            background-color: #FFFFFF;
+        }
+
+        .metric-highlight {
+            border-color: rgba(0, 161, 93, 0.24);
+        }
+
+        .metric-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .metric-title {
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #212B36;
+            margin: 0;
+            text-align: center;
+        }
+
+        .metric-description {
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 1.29;
+            color: #637381;
+            margin: 0;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            line-height: 1.5;
+            color: #212B36;
+        }
+
+        .metric-value.highlight {
+            color: #00A15D;
+        }
+
+        /* Students Section */
+        .students-section {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-title {
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            line-height: 1.56;
+            color: #212B36;
+            margin: 0;
+        }
+
+        .students-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .student-card {
+            width: 314px;
+            display: flex;
+            flex-direction: column;
+            background-color: #FFFFFF;
+            border-radius: 8px;
+            box-shadow: 0px 8px 16px 0px rgba(145, 158, 171, 0.16);
+            overflow: hidden;
+        }
+
+        .student-card.idle {
+            border: 1px solid rgba(255, 197, 84, 0.24);
+        }
+
+        .student-card.active {
+            border: 1px solid rgba(0, 161, 93, 0.12);
+        }
+
+        .student-card.help {
+            border: 1px solid rgba(255, 72, 66, 0.24);
+        }
+
+        .student-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 8px 16px;
+        }
+
+        .idle-bg {
+            background-color: rgba(255, 197, 84, 0.08);
+        }
+
+        .active-bg {
+            background-color: rgba(0, 161, 93, 0.08);
+        }
+
+        .help-bg {
+            background-color: rgba(255, 72, 66, 0.08);
+        }
+
+        .student-name {
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            line-height: 1.5;
+            color: #212B36;
+        }
+
+        .student-status {
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            line-height: 1.375;
+        }
+
+        .idle-status {
+            color: #7A400B;
+        }
+
+        .active-status {
+            color: #007141;
+        }
+
+        .help-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .help-status-text {
+            color: #B72136;
+        }
+
+        .alert-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .divider {
+            height: 1px;
+            background-color: rgba(145, 158, 171, 0.24);
+        }
+
+        .student-content {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 16px;
+        }
+
+        .task-info {
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            line-height: 1.375;
+            color: #212B36;
+            height: 44px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .progress-section {
+            display: flex;
+            align-items: flex-end;
+            gap: 24px;
+        }
+
+        .progress-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .progress-text {
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 1.29;
+            color: #637381;
+        }
+
+        .answer-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .badge {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 100px;
+            font-family: 'Public Sans', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            line-height: 1.58;
+            text-align: center;
+            padding: 0px 6.5px 1px;
+        }
+
+        .badge.correct {
+            background-color: rgba(0, 161, 93, 0.12);
+            color: #007141;
+        }
+
+        .badge.incorrect {
+            background-color: rgba(255, 72, 66, 0.16);
+            color: #B72136;
+        }
+
+        .badge.unanswered {
+            background-color: rgba(0, 0, 0, 0.12);
+            color: #637381;
+        }
+
+        .score {
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 500;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #212B36;
+        }
+
+        .student-actions {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+        }
+
+        .action-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 4px 12px;
+            height: 32px;
+            border-radius: 6px;
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            line-height: 1.375;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .action-btn.secondary {
+            border: 1px solid rgba(145, 158, 171, 0.32);
+            background-color: transparent;
+            color: #212B36;
+        }
+
+        .action-btn.secondary:hover {
+            background-color: rgba(145, 158, 171, 0.08);
+        }
+
+        .action-btn.primary {
+            background-color: #00A15D;
+            color: #FFFFFF;
+            flex: 1;
+        }
+
+        .action-btn.primary:hover {
+            background-color: #007B47;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .main-container {
+                padding: 20px;
+            }
+            
+            .overview-section {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .stats-row {
+                flex-direction: column;
+            }
+            
+            .metrics-section {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dropdowns {
+                flex-direction: column;
+            }
+            
+            .custom-select {
+                width: 100%;
+            }
+            
+            .students-grid {
+                justify-content: center;
+            }
+            
+            .student-card {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+    </style>
 </head>
 <body>
-    
+    <header>
+        <div class="header-main">
+            <div class="logo-container">
+                <div class="logo-icons">
+                    <svg width="77" height="26" viewBox="0 0 77 26" fill="none">
+                        <!-- Logo SVG elements will be embedded here -->
+                        <g fill="#FFFFFF">
+                            <!-- Simplified logo representation -->
+                            <circle cx="12" cy="13" r="10" fill="#FFFFFF"/>
+                            <text x="25" y="18" fill="#FFFFFF" font-size="12">360</text>
+                        </g>
+                    </svg>
+                </div>
+                <span class="logo-text">學習 360</span>
+            </div>
+            
+            <nav class="nav-container">
+                <button class="nav-tab">我的</button>
+                <button class="nav-tab">學習</button>
+                <button class="nav-tab">任務</button>
+                <button class="nav-tab">分析</button>
+            </nav>
+            
+            <div class="right-section">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M21 21L16.514 16.506M19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="#C1EDDC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                
+                <div class="user-section">
+                    <img src="images/avatar-65802f.png" alt="王老師" class="avatar">
+                    <span class="user-name">王老師</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-secondary">
+            <nav class="secondary-nav">
+                <button class="secondary-tab">總覽</button>
+                <button class="secondary-tab active">
+                    <div class="tab-content">
+                        <svg class="video-icon" viewBox="0 0 24 24" fill="none">
+                            <path d="M15 10L20.5 6.5C21.2 6.1 22 6.6 22 7.4V16.6C22 17.4 21.2 17.9 20.5 17.5L15 14M3 7C3 5.9 3.9 5 5 5H13C14.1 5 15 5.9 15 6V18C15 19.1 14.1 20 13 20H5C3.9 20 3 19.1 3 18V7Z" fill="#212B36"/>
+                        </svg>
+                        線上觀課
+                    </div>
+                </button>
+                <button class="secondary-tab">考卷</button>
+                <button class="secondary-tab">徽章</button>
+                <button class="secondary-tab">資源</button>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <!-- 課程選擇區域 -->
+        <div class="main-container">
+            <div class="course-selection">
+                <h1 class="page-title">線上觀課</h1>
+                <div class="dropdowns">
+                    <div class="dropdown-group">
+                        <select class="custom-select">
+                            <option value="">五年級</option>
+                            <option value="">四年級</option>
+                            <option value="">六年級</option>
+                        </select>
+                        <label class="select-label">年級</label>
+                    </div>
+                    <div class="dropdown-group">
+                        <select class="custom-select">
+                            <option value="">五年一班</option>
+                            <option value="">五年二班</option>
+                            <option value="">五年三班</option>
+                        </select>
+                        <label class="select-label">年級</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 班級作答總覽 -->
+            <div class="overview-section">
+                <div class="stats-row">
+                    <div class="stat-card stat-total">
+                        <div class="stat-header">
+                            <svg class="stat-icon" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="#00A15D"/>
+                                <path d="M12 14C16.4183 14 20 17.5817 20 22H4C4 17.5817 7.58172 14 12 14Z" fill="#00A15D"/>
+                                <path d="M19 12C20.6569 12 22 10.6569 22 9C22 7.34315 20.6569 6 19 6C17.3431 6 16 7.34315 16 9C16 10.6569 17.3431 12 19 12Z" fill="#00A15D"/>
+                                <path d="M5 12C6.65685 12 8 10.6569 8 9C8 7.34315 6.65685 6 5 6C3.34315 6 2 7.34315 2 9C2 10.6569 3.34315 12 5 12Z" fill="#00A15D"/>
+                            </svg>
+                            <span class="stat-title">學生總數</span>
+                        </div>
+                        <div class="stat-number">30 人</div>
+                    </div>
+
+                    <div class="stat-card stat-active">
+                        <div class="stat-header">
+                            <svg class="stat-icon" viewBox="0 0 24 24" fill="none">
+                                <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" fill="#00A15D"/>
+                            </svg>
+                            <span class="stat-title">作答中</span>
+                        </div>
+                        <div class="stat-number">28 人</div>
+                    </div>
+
+                    <div class="stat-card stat-idle">
+                        <div class="stat-header">
+                            <svg class="stat-icon" viewBox="0 0 24 24" fill="none">
+                                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" fill="#E3CE00"/>
+                            </svg>
+                            <span class="stat-title">閒置中</span>
+                        </div>
+                        <div class="stat-number">2 人</div>
+                    </div>
+                </div>
+
+                <div class="stat-card stat-help">
+                    <div class="stat-header">
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none">
+                            <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" fill="#B72136"/>
+                        </svg>
+                        <span class="stat-title">需要協助</span>
+                    </div>
+                    <div class="stat-number">5 人</div>
+                </div>
+            </div>
+
+            <!-- 統計資訊卡片 -->
+            <div class="metrics-section">
+                <div class="metric-card metric-highlight">
+                    <div class="metric-info">
+                        <h3 class="metric-title">平均正確率</h3>
+                        <p class="metric-description">全班目前答題的整體正確率</p>
+                    </div>
+                    <div class="metric-value highlight">85.2 ％</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <h3 class="metric-title">平均作答時間</h3>
+                        <p class="metric-description">整份任務的平均作答時間</p>
+                    </div>
+                    <div class="metric-value">05:24</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <h3 class="metric-title">班級作答進度</h3>
+                        <p class="metric-description">顯示全班完成人數</p>
+                    </div>
+                    <div class="metric-value">0人完成</div>
+                </div>
+            </div>
+
+            <!-- 即時學生作答情況 -->
+            <div class="students-section">
+                <h2 class="section-title">即時學生作答情況</h2>
+                <div class="students-grid">
+                    <!-- 閒置中學生 -->
+                    <div class="student-card idle">
+                        <div class="student-header idle-bg">
+                            <span class="student-name">李佳欣</span>
+                            <span class="student-status idle-status">閒置中</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-content">
+                            <div class="task-info">測驗｜南一 七上國文 L1夏夜</div>
+                            <div class="progress-section">
+                                <div class="progress-info">
+                                    <span class="progress-text">已作答 2 題</span>
+                                    <div class="answer-badges">
+                                        <span class="badge incorrect">1</span>
+                                        <span class="badge correct">2</span>
+                                    </div>
+                                </div>
+                                <div class="score">36 分</div>
+                            </div>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-actions">
+                            <button class="action-btn secondary">傳送訊息</button>
+                            <button class="action-btn primary">查看</button>
+                        </div>
+                    </div>
+
+                    <!-- 正在作答學生 -->
+                    <div class="student-card active">
+                        <div class="student-header active-bg">
+                            <span class="student-name">王小明</span>
+                            <span class="student-status active-status">正在作答</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-content">
+                            <div class="task-info">測驗｜南一 七上國文 L1夏夜南一 七上國文 L1夏夜</div>
+                            <div class="progress-section">
+                                <div class="progress-info">
+                                    <span class="progress-text">已作答 14 題</span>
+                                    <div class="answer-badges">
+                                        <span class="badge correct">9</span>
+                                        <span class="badge correct">10</span>
+                                        <span class="badge correct">11</span>
+                                        <span class="badge incorrect">12</span>
+                                        <span class="badge unanswered">13</span>
+                                    </div>
+                                </div>
+                                <div class="score">82 分</div>
+                            </div>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-actions">
+                            <button class="action-btn secondary">傳送訊息</button>
+                            <button class="action-btn primary">查看</button>
+                        </div>
+                    </div>
+
+                    <!-- 重複更多正在作答的學生 -->
+                    <div class="student-card active">
+                        <div class="student-header active-bg">
+                            <span class="student-name">王小明</span>
+                            <span class="student-status active-status">正在作答</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-content">
+                            <div class="task-info">測驗｜南一 七上國文 L1夏夜南一 七上國文 L1夏夜</div>
+                            <div class="progress-section">
+                                <div class="progress-info">
+                                    <span class="progress-text">已作答 14 題</span>
+                                    <div class="answer-badges">
+                                        <span class="badge correct">9</span>
+                                        <span class="badge correct">10</span>
+                                        <span class="badge correct">11</span>
+                                        <span class="badge incorrect">12</span>
+                                        <span class="badge unanswered">13</span>
+                                    </div>
+                                </div>
+                                <div class="score">82 分</div>
+                            </div>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-actions">
+                            <button class="action-btn secondary">傳送訊息</button>
+                            <button class="action-btn primary">查看</button>
+                        </div>
+                    </div>
+
+                    <!-- 需要協助學生 -->
+                    <div class="student-card help">
+                        <div class="student-header help-bg">
+                            <span class="student-name">王小明</span>
+                            <div class="help-status">
+                                <svg class="alert-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" fill="#B72136"/>
+                                </svg>
+                                <span class="student-status help-status-text">需要協助</span>
+                            </div>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-content">
+                            <div class="task-info">測驗｜南一 七上國文 L1夏夜</div>
+                            <div class="progress-section">
+                                <div class="progress-info">
+                                    <span class="progress-text">已作答 2 題</span>
+                                    <div class="answer-badges">
+                                        <span class="badge incorrect">1</span>
+                                        <span class="badge incorrect">2</span>
+                                        <span class="badge incorrect">3</span>
+                                        <span class="badge incorrect">4</span>
+                                        <span class="badge incorrect">5</span>
+                                    </div>
+                                </div>
+                                <div class="score">10 分</div>
+                            </div>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-actions">
+                            <button class="action-btn secondary">傳送訊息</button>
+                            <button class="action-btn primary">查看</button>
+                        </div>
+                    </div>
+
+                    <!-- 更多學生卡片... -->
+                    <div class="student-card active">
+                        <div class="student-header active-bg">
+                            <span class="student-name">王小明</span>
+                            <span class="student-status active-status">正在作答</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-content">
+                            <div class="task-info">測驗｜南一 七上國文 L1夏夜南一 七上國文 L1夏夜</div>
+                            <div class="progress-section">
+                                <div class="progress-info">
+                                    <span class="progress-text">已作答 14 題</span>
+                                    <div class="answer-badges">
+                                        <span class="badge correct">9</span>
+                                        <span class="badge correct">10</span>
+                                        <span class="badge correct">11</span>
+                                        <span class="badge incorrect">12</span>
+                                        <span class="badge unanswered">13</span>
+                                    </div>
+                                </div>
+                                <div class="score">82 分</div>
+                            </div>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-actions">
+                            <button class="action-btn secondary">傳送訊息</button>
+                            <button class="action-btn primary">查看</button>
+                        </div>
+                    </div>
+
+                    <div class="student-card active">
+                        <div class="student-header active-bg">
+                            <span class="student-name">王小明</span>
+                            <span class="student-status active-status">正在作答</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-content">
+                            <div class="task-info">測驗｜南一 七上國文 L1夏夜南一 七上國文 L1夏夜</div>
+                            <div class="progress-section">
+                                <div class="progress-info">
+                                    <span class="progress-text">已作答 14 題</span>
+                                    <div class="answer-badges">
+                                        <span class="badge correct">9</span>
+                                        <span class="badge correct">10</span>
+                                        <span class="badge correct">11</span>
+                                        <span class="badge incorrect">12</span>
+                                        <span class="badge unanswered">13</span>
+                                    </div>
+                                </div>
+                                <div class="score">82 分</div>
+                            </div>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-actions">
+                            <button class="action-btn secondary">傳送訊息</button>
+                            <button class="action-btn primary">查看</button>
+                        </div>
+                    </div>
+
+                    <div class="student-card active">
+                        <div class="student-header active-bg">
+                            <span class="student-name">王小明</span>
+                            <span class="student-status active-status">正在作答</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-content">
+                            <div class="task-info">測驗｜南一 七上國文 L1夏夜南一 七上國文 L1夏夜</div>
+                            <div class="progress-section">
+                                <div class="progress-info">
+                                    <span class="progress-text">已作答 14 題</span>
+                                    <div class="answer-badges">
+                                        <span class="badge correct">9</span>
+                                        <span class="badge correct">10</span>
+                                        <span class="badge correct">11</span>
+                                        <span class="badge incorrect">12</span>
+                                        <span class="badge unanswered">13</span>
+                                    </div>
+                                </div>
+                                <div class="score">82 分</div>
+                            </div>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-actions">
+                            <button class="action-btn secondary">傳送訊息</button>
+                            <button class="action-btn primary">查看</button>
+                        </div>
+                    </div>
+
+                    <div class="student-card help">
+                        <div class="student-header help-bg">
+                            <span class="student-name">王小明</span>
+                            <div class="help-status">
+                                <svg class="alert-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" fill="#B72136"/>
+                                </svg>
+                                <span class="student-status help-status-text">需要協助</span>
+                            </div>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-content">
+                            <div class="task-info">測驗｜南一 七上國文 L1夏夜</div>
+                            <div class="progress-section">
+                                <div class="progress-info">
+                                    <span class="progress-text">已作答 2 題</span>
+                                    <div class="answer-badges">
+                                        <span class="badge incorrect">1</span>
+                                        <span class="badge incorrect">2</span>
+                                        <span class="badge incorrect">3</span>
+                                        <span class="badge incorrect">4</span>
+                                        <span class="badge incorrect">5</span>
+                                    </div>
+                                </div>
+                                <div class="score">10 分</div>
+                            </div>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-actions">
+                            <button class="action-btn secondary">傳送訊息</button>
+                            <button class="action-btn primary">查看</button>
+                        </div>
+                    </div>
+
+                    <div class="student-card help">
+                        <div class="student-header help-bg">
+                            <span class="student-name">王小明</span>
+                            <div class="help-status">
+                                <svg class="alert-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" fill="#B72136"/>
+                                </svg>
+                                <span class="student-status help-status-text">需要協助</span>
+                            </div>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-content">
+                            <div class="task-info">測驗｜南一 七上國文 L1夏夜</div>
+                            <div class="progress-section">
+                                <div class="progress-info">
+                                    <span class="progress-text">已作答 2 題</span>
+                                    <div class="answer-badges">
+                                        <span class="badge incorrect">1</span>
+                                        <span class="badge incorrect">2</span>
+                                        <span class="badge incorrect">3</span>
+                                        <span class="badge incorrect">4</span>
+                                        <span class="badge incorrect">5</span>
+                                    </div>
+                                </div>
+                                <div class="score">10 分</div>
+                            </div>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-actions">
+                            <button class="action-btn secondary">傳送訊息</button>
+                            <button class="action-btn primary">查看</button>
+                        </div>
+                    </div>
+
+                    <div class="student-card help">
+                        <div class="student-header help-bg">
+                            <span class="student-name">王小明</span>
+                            <div class="help-status">
+                                <svg class="alert-icon" viewBox="0 0 24 24" fill="none">
+                                    <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" fill="#B72136"/>
+                                </svg>
+                                <span class="student-status help-status-text">需要協助</span>
+                            </div>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-content">
+                            <div class="task-info">測驗｜南一 七上國文 L1夏夜</div>
+                            <div class="progress-section">
+                                <div class="progress-info">
+                                    <span class="progress-text">已作答 2 題</span>
+                                    <div class="answer-badges">
+                                        <span class="badge incorrect">1</span>
+                                        <span class="badge incorrect">2</span>
+                                        <span class="badge incorrect">3</span>
+                                        <span class="badge incorrect">4</span>
+                                        <span class="badge incorrect">5</span>
+                                    </div>
+                                </div>
+                                <div class="score">10 分</div>
+                            </div>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-actions">
+                            <button class="action-btn secondary">傳送訊息</button>
+                            <button class="action-btn primary">查看</button>
+                        </div>
+                    </div>
+
+                    <div class="student-card active">
+                        <div class="student-header active-bg">
+                            <span class="student-name">王小明</span>
+                            <span class="student-status active-status">正在作答</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-content">
+                            <div class="task-info">測驗｜南一 七上國文 L1夏夜南一 七上國文 L1夏夜</div>
+                            <div class="progress-section">
+                                <div class="progress-info">
+                                    <span class="progress-text">已作答 14 題</span>
+                                    <div class="answer-badges">
+                                        <span class="badge correct">9</span>
+                                        <span class="badge correct">10</span>
+                                        <span class="badge correct">11</span>
+                                        <span class="badge incorrect">12</span>
+                                        <span class="badge unanswered">13</span>
+                                    </div>
+                                </div>
+                                <div class="score">82 分</div>
+                            </div>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-actions">
+                            <button class="action-btn secondary">傳送訊息</button>
+                            <button class="action-btn primary">查看</button>
+                        </div>
+                    </div>
+
+                    <div class="student-card active">
+                        <div class="student-header active-bg">
+                            <span class="student-name">王小明</span>
+                            <span class="student-status active-status">正在作答</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-content">
+                            <div class="task-info">測驗｜南一 七上國文 L1夏夜南一 七上國文 L1夏夜</div>
+                            <div class="progress-section">
+                                <div class="progress-info">
+                                    <span class="progress-text">已作答 14 題</span>
+                                    <div class="answer-badges">
+                                        <span class="badge correct">9</span>
+                                        <span class="badge correct">10</span>
+                                        <span class="badge correct">11</span>
+                                        <span class="badge incorrect">12</span>
+                                        <span class="badge unanswered">13</span>
+                                    </div>
+                                </div>
+                                <div class="score">82 分</div>
+                            </div>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="student-actions">
+                            <button class="action-btn secondary">傳送訊息</button>
+                            <button class="action-btn primary">查看</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>Copyright 2025</p>
+    </footer>
 </body>
 </html>
